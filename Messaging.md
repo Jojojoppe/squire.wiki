@@ -58,4 +58,5 @@ The flags which can be passed to the receive function list as follow:
 
 ## Remote procedure call
 The way of message passing implies that all communication should be asynchronous. libsquire provides a synchronous way to pass messages: 'squire_rpc_box'. This function sends a message to a simple box and waits on a message on one of its own message queues. Most of the libc functions use box 255 as rpc box. 
+
     int squire_rpc_box(unsigned int ownbox, unsigned pid, unsigned int box, void * data, size_t length, void * buffer, size_t buffer_length);
