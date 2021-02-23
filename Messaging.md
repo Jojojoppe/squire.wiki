@@ -25,7 +25,7 @@ Each process has a basic queue of messages. This queue is used to pass the run p
     extern squire_message_status_t squire_message_simple_send(void * buffer, size_t length, unsigned int to);
 
 The flags which can be passed to the receive function list as follow:
-* 'RECEIVE_BLOCKED = 1' : the receive function is blocking and waits for a new message on the queue
+* `RECEIVE_BLOCKED = 1` : the receive function is blocking and waits for a new message on the queue
 
 ## Simple box messages
 Each process has a set of 256 basic message queues. libsquire provides two functions to encapsulate the simple box syscalls:
@@ -54,7 +54,7 @@ Each process has a set of 256 basic message queues. libsquire provides two funct
     extern squire_message_status_t squire_message_simple_box_receive(void * buffer, size_t * length, unsigned int * from, int flags, unsigned int box);
 
 The flags which can be passed to the receive function list as follow:
-* 'RECEIVE_BLOCKED = 1' : the receive function is blocking and waits for a new message on the queue
+* `RECEIVE_BLOCKED = 1` : the receive function is blocking and waits for a new message on the queue
 
 ## Remote procedure call
 The way of message passing implies that all communication should be asynchronous. libsquire provides a synchronous way to pass messages: 'squire_rpc_box'. This function sends a message to a simple box and waits on a message on one of its own message queues. Most of the libc functions use box 255 as rpc box. 
