@@ -58,3 +58,17 @@ A driver must define a `squire_ddm_driver_t` structure filled with important inf
         reserved;
         char supported[32][64];                                 // A list of 64 strings containing the supported type field
     } squire_ddm_driver_t;
+
+## Driver and device initialisation
+When the DDM finds a device which can be served by a driver, the driver received a `SQUIRE_DDM_SUBMESSAGE_INIT` message. This message contains the device name and the device type. When the `SQUIRE_DDM_DRIVER` macro is used the `init` function from the driver info structure is called. Note: This function is called every time the DDM finds a device which can be served by a driver, thus when initializing the driver itself (such as requesting the parent driver information) must keep track of that. Furthermore the driver itself must differentiate between different devices and device types.
+
+The parent driver information is requested with the `SQUIRE_DDM_SUBMESSAGE_REQUEST_PARENT` message and is encapsulated in the `squire_ddm_driver_request_parent` function. 
+
+### Using IO ports
+In squire, only one program can use a certain IO port thus they must be registered at the squire kernel. This is done with the `SQUIRE_SYSCALL_IO_OPERATION_REGISTER_PORT` syscall or by using the libsquire function `squire_io_register_port`.
+
+### Using physical memory
+Physical memory can be mapped using the `SQUIRE_SYSCALL_MEMORY_OPERATION_MMAP_PHYS` syscall or by using the libsquire function `squire_memory_mmap_phys`.
+
+### Using interrupts
+Interrupts in squire are handled by the signal `SIGINTR` thus a driver must register the general interrupt signal handler with `signal`. Then the squire kernel must know which interrupt should cause a `SIGINTR`. This is done by using the `SQUIRE_SYSCALL_IO_OPERATION_REGISTER_ISR` syscall or the `squire_io_register_isr` function of libsquire. Note: PIC interrupts are placed by the x86 quire kernel at 0x20 and higher thus PIC0 is at 0x20, PIC1 at 0x21.
